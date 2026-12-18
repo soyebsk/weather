@@ -1,62 +1,84 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Weather App</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: linear-gradient(135deg, #71B7E6, #9B59B6);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            color: white;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-        }
-        input, button {
-            padding: 10px;
-            margin: 10px;
-            border: none;
-            border-radius: 5px;
-        }
-        button {
-            background-color: #4CAF50;
-            color: white;
-            cursor: pointer;
-        }
-    </style>
+
+    <title>Weather App</title>
+
+    <!-- Connect CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Connect JavaScript File -->
+    <script src="script.js" defer></script>
 </head>
+
 <body>
+
     <div class="container">
-        <h2>Weather App</h2>
-        <input type="text" id="location" placeholder="Enter location" />
-        <button onclick="getWeather()">Get Weather</button>
-        <h3 id="temperature"></h3>
+
+        <header>
+            <div class="logo">☁ Weather<span>Now</span></div>
+
+            <div class="search">
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Search city..."
+                >
+
+                <button onclick="getWeather()">⌕</button>
+            </div>
+        </header>
+
+        <div class="weather-main">
+
+            <h2 class="city" id="city">Kolkata</h2>
+
+            <p class="date" id="date">Loading date...</p>
+
+            <div class="weather-icon" id="icon">🌤️</div>
+
+            <h1 class="temperature" id="temperature">--°C</h1>
+
+            <p class="description" id="description">
+                Search for a city
+            </p>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail-card">
+                <div class="icon">💧</div>
+                <p>Humidity</p>
+                <h3 id="humidity">--%</h3>
+            </div>
+
+            <div class="detail-card">
+                <div class="icon">💨</div>
+                <p>Wind Speed</p>
+                <h3 id="wind">-- km/h</h3>
+            </div>
+
+            <div class="detail-card">
+                <div class="icon">🌡️</div>
+                <p>Feels Like</p>
+                <h3 id="feels">--°C</h3>
+            </div>
+
+        </div>
+
+        <h2 class="forecast-title">5-Day Forecast</h2>
+
+        <div class="forecast" id="forecast">
+            <p>Loading forecast...</p>
+        </div>
+
+        <p id="error"></p>
+
     </div>
-    
-    <script>
-        async function getWeather() {
-            const location = document.getElementById('location').value;
-            const apiKey = '192d937ccfad4799916221757250803';
-            const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`;
-            
-            try {
-                const response = await fetch(url);
-                const data = await response.json();
-                document.getElementById('temperature').innerText = `Temperature in ${location}: ${data.current.temp_c}°C`;
-            } catch (error) {
-                document.getElementById('temperature').innerText = 'Invalid location or API error';
-            }
-        }
-    </script>
+
 </body>
 </html>
