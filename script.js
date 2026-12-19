@@ -1,6 +1,6 @@
 
 // WeatherAPI Key
-const apiKey = "192d937ccfad4799916221757250803";
+const apiKey = '192d937ccfad4799916221757250803';
 
 // Weather Icons
 const iconMap = {
@@ -77,7 +77,7 @@ async function getWeather() {
         return;
     }
 
-    if (apiKey === "192d937ccfad4799916221757250803") {
+    if (apiKey === '192d937ccfad4799916221757250803') {
         error.textContent = "Please add your WeatherAPI key.";
         return;
     }
@@ -88,7 +88,7 @@ async function getWeather() {
 
         // Current Weather API
         const response = await fetch(
-            `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(location)}&aqi=yes`
+            `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`
         );
 
         const data = await response.json();
@@ -142,7 +142,7 @@ async function getWeather() {
 async function getForecast(location) {
 
     const response = await fetch(
-        `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(location)}&days=5&aqi=yes&alerts=no`
+        `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`
     );
 
     const data = await response.json();
