@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+}
+
+.weather-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.app-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.app-title span {
+    color: #74d7ff;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 13px 17px;
+    border: none;
+    border-radius: 10px;
+    background: #00b4d8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0096c7;
+}
+
+.weather-info {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.location {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.date {
+    margin-top: 7px;
+    font-size: 13px;
+    color: #d5e8f5;
+}
+
+.weather-icon {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin: 10px 0;
+}
+
+.temperature {
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.condition {
+    font-size: 18px;
+    margin-top: 5px;
+    text-transform: capitalize;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.detail-box {
+    background: rgba(255,255,255,0.13);
+    padding: 18px 10px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.detail-box .icon {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.detail-box p {
+    font-size: 13px;
+    color: #d5e8f5;
+}
+
+.detail-box h3 {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    color: #ffd6d6;
+    font-size: 14px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 25px;
+    color: #cbd5e1;
+}
+
+@media(max-width: 400px) {
+    .weather-container {
+        padding: 20px;
+    }
+
+    .temperature {
+        font-size: 45px;
+    }
+
+    .search-box button {
+        padding: 12px;
+    }
+}
