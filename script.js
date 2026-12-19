@@ -1,19 +1,59 @@
 
-// OpenWeatherMap API Key
-const API_KEY = "192d937ccfad4799916221757250803";
+// WeatherAPI Key
+const apiKey = "YOUR_WEATHERAPI_KEY";
 
 // Weather Icons
 const iconMap = {
-    Clear: "☀️",
-    Clouds: "☁️",
-    Rain: "🌧️",
-    Drizzle: "🌦️",
-    Thunderstorm: "⛈️",
-    Snow: "❄️",
-    Mist: "🌫️",
-    Fog: "🌫️",
-    Haze: "🌫️"
+    1000: "☀️",
+    1003: "🌤️",
+    1006: "☁️",
+    1009: "☁️",
+    1030: "🌫️",
+    1063: "🌦️",
+    1066: "❄️",
+    1069: "🌨️",
+    1072: "🌧️",
+    1087: "⛈️",
+    1114: "❄️",
+    1117: "❄️",
+    1135: "🌫️",
+    1147: "🌫️",
+    1150: "🌦️",
+    1153: "🌦️",
+    1168: "🌧️",
+    1171: "🌧️",
+    1180: "🌦️",
+    1183: "🌧️",
+    1186: "🌧️",
+    1189: "🌧️",
+    1192: "🌧️",
+    1195: "🌧️",
+    1198: "🌧️",
+    1201: "🌧️",
+    1204: "🌨️",
+    1207: "🌨️",
+    1210: "❄️",
+    1213: "❄️",
+    1216: "❄️",
+    1219: "❄️",
+    1222: "❄️",
+    1225: "❄️",
+    1237: "🌨️",
+    1240: "🌦️",
+    1243: "🌧️",
+    1246: "🌧️",
+    1249: "🌨️",
+    1252: "🌨️",
+    1255: "❄️",
+    1258: "❄️",
+    1261: "🌨️",
+    1264: "🌨️",
+    1273: "⛈️",
+    1276: "⛈️",
+    1279: "⛈️",
+    1282: "⛈️"
 };
+
 
 // Display Current Date
 document.getElementById("date").textContent =
@@ -28,17 +68,17 @@ document.getElementById("date").textContent =
 // Get Current Weather
 async function getWeather() {
 
-    const city = document.getElementById("location").value.trim();
+    const location = document.getElementById("location").value.trim();
 
     const error = document.getElementById("error");
 
-    if (!city) {
+    if (!location) {
         error.textContent = "Please enter a city name.";
         return;
     }
 
-    if (API_KEY === "192d937ccfad4799916221757250803") {
-        error.textContent = "Please add your OpenWeather API key.";
+    if (apiKey === "YOUR_WEATHERAPI_KEY") {
+        error.textContent = "Please add your WeatherAPI key.";
         return;
     }
 
@@ -46,46 +86,47 @@ async function getWeather() {
 
         error.textContent = "Loading weather...";
 
+        // Current Weather API
         const response = await fetch(
-            `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`
+            `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(location)}&aqi=yes`
         );
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "City not found");
+            throw new Error(data.error?.message || "City not found");
         }
 
-        // Update City Name
+        // City Name
         document.getElementById("city").textContent =
-            data.name + ", " + data.sys.country;
+            data.location.name + ", " + data.location.country;
 
-        // Update Temperature
+        // Temperature
         document.getElementById("temperature").textContent =
-            Math.round(data.main.temp) + "°C";
+            Math.round(data.current.temp_c) + "°C";
 
-        // Update Weather Description
+        // Weather Description
         document.getElementById("description").textContent =
-            data.weather[0].description;
+            data.current.condition.text;
 
-        // Update Weather Icon
+        // Weather Icon
         document.getElementById("icon").textContent =
-            iconMap[data.weather[0].main] || "🌤️";
+            iconMap[data.current.condition.code] || "🌤️";
 
-        // Update Humidity
+        // Humidity
         document.getElementById("humidity").textContent =
-            data.main.humidity + "%";
+            data.current.humidity + "%";
 
-        // Update Wind Speed (m/s to km/h)
+        // Wind Speed
         document.getElementById("wind").textContent =
-            (data.wind.speed * 3.6).toFixed(1) + " km/h";
+            data.current.wind_kph + " km/h";
 
-        // Update Feels Like Temperature
+        // Feels Like
         document.getElementById("feels").textContent =
-            Math.round(data.main.feels_like) + "°C";
+            Math.round(data.current.feelslike_c) + "°C";
 
         // Get 5-Day Forecast
-        await getForecast(data.coord.lat, data.coord.lon);
+        await getForecast(location);
 
         error.textContent = "";
 
@@ -98,42 +139,27 @@ async function getWeather() {
 
 
 // Get 5-Day Weather Forecast
-async function getForecast(lat, lon) {
+async function getForecast(location) {
 
     const response = await fetch(
-        `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`
+        `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(location)}&days=5&aqi=yes&alerts=no`
     );
 
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.message || "Forecast unavailable");
+        throw new Error(data.error?.message || "Forecast unavailable");
     }
 
-    const daily = {};
-
-    // Select one forecast for each day at 12 PM
-    data.list.forEach(item => {
-
-        const date = item.dt_txt.split(" ")[0];
-
-        if (!daily[date] && item.dt_txt.includes("12:00:00")) {
-            daily[date] = item;
-        }
-
-    });
-
-    const days = Object.values(daily).slice(0, 5);
-
-    if (days.length === 0) {
-        throw new Error("Forecast data unavailable.");
-    }
+    // Get Forecast Days
+    const days = data.forecast.forecastday;
 
     // Display Forecast
     document.getElementById("forecast").innerHTML =
+
         days.map(day => {
 
-            const date = new Date(day.dt * 1000);
+            const date = new Date(day.date + "T12:00:00");
 
             return `
                 <div class="day">
@@ -145,15 +171,15 @@ async function getForecast(lat, lon) {
                     </p>
 
                     <div class="icon">
-                        ${iconMap[day.weather[0].main] || "🌤️"}
+                        ${iconMap[day.day.condition.code] || "🌤️"}
                     </div>
 
                     <h3>
-                        ${Math.round(day.main.temp)}°C
+                        ${Math.round(day.day.avgtemp_c)}°C
                     </h3>
 
                     <p>
-                        ${day.weather[0].description}
+                        ${day.day.condition.text}
                     </p>
 
                 </div>
@@ -164,7 +190,7 @@ async function getForecast(lat, lon) {
 }
 
 
-// Search Weather When Pressing Enter
+// Search Weather Using Enter Key
 document.getElementById("location")
     .addEventListener("keydown", function(event) {
 
