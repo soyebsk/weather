@@ -1,6 +1,6 @@
 
 // OpenWeatherMap API Key
-const API_KEY = "YOUR_OPENWEATHER_API_KEY";
+const API_KEY = "192d937ccfad4799916221757250803";
 
 // Weather Icons
 const iconMap = {
@@ -37,7 +37,7 @@ async function getWeather() {
         return;
     }
 
-    if (API_KEY === "YOUR_OPENWEATHER_API_KEY") {
+    if (API_KEY === "192d937ccfad4799916221757250803") {
         error.textContent = "Please add your OpenWeather API key.";
         return;
     }
