@@ -1,84 +1,318 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Weather App</title>
 
-    <!-- Connect CSS File -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
 
-    <!-- Connect JavaScript File -->
-    <script src="script.js" defer></script>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+        }
+
+        .weather-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .app-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .app-title span {
+            color: #74d7ff;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            padding: 13px 17px;
+            border: none;
+            border-radius: 10px;
+            background: #00b4d8;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #0096c7;
+        }
+
+        .weather-info {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .location {
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .date {
+            margin-top: 7px;
+            font-size: 13px;
+            color: #d5e8f5;
+        }
+
+        .weather-icon {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin: 10px 0;
+        }
+
+        .temperature {
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .condition {
+            font-size: 18px;
+            margin-top: 5px;
+            text-transform: capitalize;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .detail-box {
+            background: rgba(255,255,255,0.13);
+            padding: 18px 10px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .detail-box .icon {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .detail-box p {
+            font-size: 13px;
+            color: #d5e8f5;
+        }
+
+        .detail-box h3 {
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            color: #ffd6d6;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 25px;
+            color: #cbd5e1;
+        }
+
+        @media(max-width: 400px) {
+            .weather-container {
+                padding: 20px;
+            }
+
+            .temperature {
+                font-size: 45px;
+            }
+
+            .search-box button {
+                padding: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="weather-container">
 
-        <header>
-            <div class="logo">☁ Weather<span>Now</span></div>
+        <h1 class="app-title">🌤️ Weather<span>App</span></h1>
 
-            <div class="search">
-                <input
-                    type="text"
-                    id="location"
-                    placeholder="Search city..."
-                >
+        <div class="search-box">
+            <input
+                type="text"
+                id="location"
+                placeholder="Enter city name..."
+            >
 
-                <button onclick="getWeather()">⌕</button>
-            </div>
-        </header>
+            <button onclick="getWeather()">Search</button>
+        </div>
 
-        <div class="weather-main">
+        <div class="weather-info">
 
-            <h2 class="city" id="city">Kolkata</h2>
+            <h2 class="location" id="city">Search Your City</h2>
 
-            <p class="date" id="date">Loading date...</p>
+            <p class="date" id="date">
+                Get the latest weather updates
+            </p>
 
-            <div class="weather-icon" id="icon">🌤️</div>
+            <img
+                src="https://cdn.weatherapi.com/weather/64x64/day/116.png"
+                id="weatherIcon"
+                class="weather-icon"
+                alt="Weather icon"
+            >
 
             <h1 class="temperature" id="temperature">--°C</h1>
 
-            <p class="description" id="description">
-                Search for a city
+            <p class="condition" id="condition">
+                Weather Condition
             </p>
 
         </div>
 
         <div class="details">
 
-            <div class="detail-card">
+            <div class="detail-box">
+                <div class="icon">🌡️</div>
+                <p>Feels Like</p>
+                <h3 id="feelsLike">--°C</h3>
+            </div>
+
+            <div class="detail-box">
                 <div class="icon">💧</div>
                 <p>Humidity</p>
                 <h3 id="humidity">--%</h3>
             </div>
 
-            <div class="detail-card">
+            <div class="detail-box">
                 <div class="icon">💨</div>
                 <p>Wind Speed</p>
                 <h3 id="wind">-- km/h</h3>
             </div>
 
-            <div class="detail-card">
-                <div class="icon">🌡️</div>
-                <p>Feels Like</p>
-                <h3 id="feels">--°C</h3>
+            <div class="detail-box">
+                <div class="icon">☁️</div>
+                <p>Cloud Cover</p>
+                <h3 id="cloud">--%</h3>
             </div>
 
         </div>
 
-        <h2 class="forecast-title">5-Day Forecast</h2>
+        <p class="message" id="message"></p>
 
-        <div class="forecast" id="forecast">
-            <p>Loading forecast...</p>
+        <div class="footer">
+            Weather App | Powered by WeatherAPI
         </div>
 
-        <p id="error"></p>
-
     </div>
+    <script>
+        
+async function getWeather() {
 
+    // Get location from input field
+    const location = document.getElementById('location').value;
+
+    // WeatherAPI Key
+    const apiKey ='192d937ccfad4799916221757250803';
+    // API URL
+    const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`;
+
+    try {
+
+        // Fetch weather data
+        const response = await fetch(url);
+
+        const data = await response.json();
+
+        // Check API response
+        if (!response.ok) {
+            throw new Error("Invalid location or API error");
+        }
+
+        // Display city name
+        document.getElementById('city').innerText =
+            data.location.name + ", " + data.location.country;
+
+        // Display date and time
+        document.getElementById('date').innerText =
+            data.location.localtime;
+
+        // Display temperature
+        document.getElementById('temperature').innerText =
+            data.current.temp_c + "°C";
+
+        // Display weather condition
+        document.getElementById('condition').innerText =
+            data.current.condition.text;
+
+        // Display weather icon
+        document.getElementById('weatherIcon').src =
+            "https:" + data.current.condition.icon;
+
+        // Display feels-like temperature
+        document.getElementById('feelsLike').innerText =
+            data.current.feelslike_c + "°C";
+
+        // Display humidity
+        document.getElementById('humidity').innerText =
+            data.current.humidity + "%";
+
+        // Display wind speed
+        document.getElementById('wind').innerText =
+            data.current.wind_kph + " km/h";
+
+        // Display cloud cover
+        document.getElementById('cloud').innerText =
+            data.current.cloud + "%";
+
+        // Clear error message
+        document.getElementById('message').innerText = "";
+
+    }
+
+    catch (error) {
+
+        document.getElementById('message').innerText =
+            "Invalid location or API error";
+
+    }
+}
+
+    </script>
 </body>
 </html>
