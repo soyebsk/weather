@@ -1,6 +1,6 @@
 
 // WeatherAPI Key
-const apiKey = "YOUR_WEATHERAPI_KEY";
+const apiKey = "192d937ccfad4799916221757250803";
 
 // Weather Icons
 const iconMap = {
@@ -77,7 +77,7 @@ async function getWeather() {
         return;
     }
 
-    if (apiKey === "YOUR_WEATHERAPI_KEY") {
+    if (apiKey === "192d937ccfad4799916221757250803") {
         error.textContent = "Please add your WeatherAPI key.";
         return;
     }
