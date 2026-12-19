@@ -47,7 +47,7 @@ async function getWeather() {
         error.textContent = "Loading weather...";
 
         const response = await fetch(
-            `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
+            `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`
         );
 
         const data = await response.json();
@@ -101,7 +101,7 @@ async function getWeather() {
 async function getForecast(lat, lon) {
 
     const response = await fetch(
-        `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`
+        `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`
     );
 
     const data = await response.json();
